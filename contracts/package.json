@@ -1,0 +1,16 @@
+{
+    "name": "bitcoin-roulette-contract",
+    "version": "1.0.0",
+    "description": "BitcoinRoulette smart contract for OP_NET testnet",
+    "type": "module",
+    "scripts": {
+        "build": "asc src/roulette/index.ts --target roulette --measure --uncheckedBehavior never",
+        "build:debug": "asc src/roulette/index.ts --target roulette --measure --uncheckedBehavior never --debug"
+    },
+    "dependencies": {
+        "@btc-vision/as-bignum": "^0.1.2",
+        "@btc-vision/assemblyscript": "^0.29.2",
+        "@btc-vision/btc-runtime": "^1.11.0-rc.9",
+        "@btc-vision/opnet-transform": "^1.2.0"
+    }
+}

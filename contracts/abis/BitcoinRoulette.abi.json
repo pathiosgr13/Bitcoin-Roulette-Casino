@@ -1,0 +1,188 @@
+{
+    "functions": [
+        {
+            "name": "spin",
+            "type": "Function",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [
+                {
+                    "name": "betType",
+                    "type": "UINT8"
+                },
+                {
+                    "name": "betValue",
+                    "type": "UINT32"
+                }
+            ],
+            "outputs": [
+                {
+                    "name": "outcome",
+                    "type": "UINT32"
+                },
+                {
+                    "name": "won",
+                    "type": "BOOL"
+                },
+                {
+                    "name": "payout",
+                    "type": "UINT64"
+                }
+            ]
+        },
+        {
+            "name": "getPendingClaim",
+            "type": "Function",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [
+                {
+                    "name": "account",
+                    "type": "ADDRESS"
+                }
+            ],
+            "outputs": [
+                {
+                    "name": "pendingPayout",
+                    "type": "UINT256"
+                }
+            ]
+        },
+        {
+            "name": "processClaim",
+            "type": "Function",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [
+                {
+                    "name": "winner",
+                    "type": "ADDRESS"
+                }
+            ],
+            "outputs": []
+        },
+        {
+            "name": "getStats",
+            "type": "Function",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [],
+            "outputs": [
+                {
+                    "name": "totalBets",
+                    "type": "UINT256"
+                },
+                {
+                    "name": "totalPayouts",
+                    "type": "UINT256"
+                },
+                {
+                    "name": "minBet",
+                    "type": "UINT64"
+                },
+                {
+                    "name": "maxBet",
+                    "type": "UINT64"
+                },
+                {
+                    "name": "paused",
+                    "type": "BOOL"
+                },
+                {
+                    "name": "houseAddress",
+                    "type": "STRING"
+                }
+            ]
+        },
+        {
+            "name": "setBetLimits",
+            "type": "Function",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [
+                {
+                    "name": "newMin",
+                    "type": "UINT64"
+                },
+                {
+                    "name": "newMax",
+                    "type": "UINT64"
+                }
+            ],
+            "outputs": []
+        },
+        {
+            "name": "setPaused",
+            "type": "Function",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [
+                {
+                    "name": "isPaused",
+                    "type": "BOOL"
+                }
+            ],
+            "outputs": []
+        }
+    ],
+    "events": [
+        {
+            "name": "BetPlaced",
+            "values": [
+                {
+                    "name": "player",
+                    "type": "ADDRESS"
+                },
+                {
+                    "name": "betType",
+                    "type": "UINT8"
+                },
+                {
+                    "name": "betValue",
+                    "type": "UINT32"
+                },
+                {
+                    "name": "amount",
+                    "type": "UINT64"
+                }
+            ],
+            "type": "Event"
+        },
+        {
+            "name": "SpinResult",
+            "values": [
+                {
+                    "name": "player",
+                    "type": "ADDRESS"
+                },
+                {
+                    "name": "outcome",
+                    "type": "UINT32"
+                },
+                {
+                    "name": "won",
+                    "type": "BOOL"
+                },
+                {
+                    "name": "payout",
+                    "type": "UINT64"
+                }
+            ],
+            "type": "Event"
+        },
+        {
+            "name": "PayoutSent",
+            "values": [
+                {
+                    "name": "winner",
+                    "type": "ADDRESS"
+                },
+                {
+                    "name": "amount",
+                    "type": "UINT256"
+                }
+            ],
+            "type": "Event"
+        }
+    ]
+}

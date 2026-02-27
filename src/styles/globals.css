@@ -1,0 +1,64 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --gold:       #d4af37;
+  --gold-light: #f0d060;
+  --gold-dark:  #a07820;
+  --bg-deep:    #0a0704;
+  --bg-felt:    #0d1f0d;
+  --bg-panel:   #110e08;
+  --red:        #c0392b;
+  --black:      #1a1a1a;
+  --text:       #f0e6c8;
+  --text-muted: #8a7a5a;
+  --bitcoin:    #f7931a;
+  --green-win:  #27ae60;
+  --shadow-gold: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+  font-family: 'Cinzel', serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+/* Glow keyframe */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 10px var(--gold-dark); }
+  50%       { box-shadow: 0 0 30px var(--gold), 0 0 60px var(--gold-dark); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes spin-roulette {
+  from { transform: rotateZ(0deg); }
+  to   { transform: rotateZ(360deg); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes winner-flash {
+  0%, 100% { background: transparent; }
+  50%       { background: rgba(212, 175, 55, 0.3); }
+}
+
+.fade-in-up { animation: fade-in-up 0.6s ease forwards; }
